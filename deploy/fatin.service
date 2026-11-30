@@ -1,0 +1,34 @@
+# systemd unit for a server without containers.
+#   sudo useradd --system --home /opt/fatin fatin
+#   sudo cp deploy/fatin.service /etc/systemd/system/ && sudo systemctl enable --now fatin
+[Unit]
+Description=Fatin - prisons staff regulations assistant
+After=network-online.target postgresql.service ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fatin
+Group=fatin
+WorkingDirectory=/opt/fatin
+EnvironmentFile=/opt/fatin/.env
+ExecStartPre=/opt/fatin/.venv/bin/python -m fatin migrate
+ExecStart=/opt/fatin/.venv/bin/python -m fatin serve
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+# hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/fatin/data
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
