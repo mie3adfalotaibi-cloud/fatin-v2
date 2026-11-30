@@ -1,0 +1,27 @@
+{
+  "raw_rows": 4669,
+  "pdf_fixed": 30,
+  "dropped_placeholder": 1,
+  "merged_duplicates": 337,
+  "merged_paraphrases": 34,
+  "source_entries": 513,
+  "superseded": 11,
+  "article_texts": 159,
+  "articles": 196,
+  "kb_entries": 4810,
+  "systems": 15,
+  "conflict_groups": 30,
+  "flags": {
+    "vague_question": 10,
+    "short_answer": 279,
+    "unstated": 101,
+    "conflict": 61,
+    "superseded": 11,
+    "unsourced": 69,
+    "text_artifact": 1,
+    "commentary": 48,
+    "article_text": 159,
+    "sourced": 513
+  },
+  "needs_review": 162
+}

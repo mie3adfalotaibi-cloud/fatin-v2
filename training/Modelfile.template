@@ -1,0 +1,9 @@
+# Ollama model built from the fine-tuned weights.
+#   ollama create fatin-qwen3-8b -f training/Modelfile
+# then choose "fatin-qwen3-8b" in the dashboard (الإعدادات والضبط ← النموذج).
+FROM ./fatin-qwen3-8b-q4_k_m.gguf
+
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER num_ctx 8192
+PARAMETER repeat_penalty 1.05
