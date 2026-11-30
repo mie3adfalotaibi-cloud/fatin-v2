@@ -1,0 +1,11 @@
+/* A plain stand-in for a portal page, kept quiet so the window over it is what you look at. */
+body { margin: 0; background: #f4f5f5; font-family: "Segoe UI", Tahoma, sans-serif; color: #1f2a24; }
+.bar { height: 64px; background: #1c8354; color: #fff; display: flex; align-items: center; gap: 12px; padding: 0 24px; }
+.bar h1 { margin: 0; font-size: 19px; }
+.bar small { opacity: .85; }
+.page { display: flex; gap: 20px; padding: 20px 24px; }
+.side { width: 270px; flex: none; height: 640px; background: #fff; border: 1px solid #eceeed; border-radius: 10px; }
+.main { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.card { height: 150px; background: #fff; border: 1px solid #eceeed; border-radius: 10px; }
+p { grid-column: 1 / -1; margin: 0; color: #5e6a64; font-size: 14px; }
+@media (max-width: 760px) { .side { display: none; } .main { grid-template-columns: minmax(0, 1fr); } }

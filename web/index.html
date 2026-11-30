@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>فطين · مساعد الأنظمة</title>
+<link rel="icon" href="/static/brand/fatin-96.png">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="print-head" aria-hidden="true">
+  <img src="/static/brand/fatin-96.png" alt="" width="40" height="40">
+  <div class="print-ttl"><b>فطين</b><span>مساعد أنظمة منسوبي المديرية العامة للسجون</span></div>
+  <time id="print-date"></time>
+</div>
+
+<section class="login" id="view-login" hidden>
+  <form id="login-form" autocomplete="on">
+    <div class="wordmark"><img src="/static/brand/fatin-96.png" alt="" width="40" height="40" class="avatar"><span>فطين</span></div>
+    <p id="login-hint">مساعد أنظمة منسوبي المديرية العامة للسجون. سجّل الدخول بحسابك.</p>
+    <label>اسم المستخدم<input id="login-user" name="username" autocomplete="username" required></label>
+    <label>كلمة المرور<input id="login-pass" name="password" type="password" autocomplete="current-password" required></label>
+    <div class="err" id="login-err" role="alert"></div>
+    <button class="btn" type="submit">دخول</button>
+  </form>
+</section>
+
+<div class="app" id="view-app" hidden>
+  <header class="bar chat-head">
+    <div class="brand">
+      <span class="emblem" aria-hidden="true"></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="brand-avatar" aria-hidden="true"><img src="/static/brand/fatin-96.png" alt="" width="44" height="44"><i class="online" id="online"></i></span>
+      <span class="brand-text">
+        <b>فطين</b>
+        <small class="status"><span class="typing" id="status-dots" aria-hidden="true" hidden><i></i><i></i><i></i></span><span id="status-text">متصل الآن</span></small>
+      </span>
+    </div>
+    <div class="bar-actions">
+      <span class="who" id="who"></span>
+      <a class="btn quiet" id="btn-admin" href="/admin" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>لوحة التحكم
+      </a>
+      <button class="btn quiet" id="btn-logout" type="button" hidden>خروج</button>
+      <button class="icon-btn labeled" id="btn-new" type="button" aria-label="محادثة جديدة" title="محادثة جديدة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v5M9.5 10.5h5"/></svg><span>محادثة جديدة</span>
+      </button>
+      <button class="icon-btn labeled" id="btn-print" type="button" aria-label="حفظ المحادثة PDF" title="حفظ المحادثة PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-2M8 14h8v6H8z"/></svg><span>حفظ PDF</span>
+      </button>
+      <button class="icon-btn" id="btn-wide" type="button" aria-label="توسيع النافذة" aria-pressed="false" title="توسيع النافذة" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-min" type="button" aria-label="تصغير" title="تصغير" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="chat">
+    <h1 class="sr-only">محادثة فطين</h1>
+    <div class="log" id="log"><div class="log-inner" id="log-inner"></div></div>
+
+    <div class="composer">
+      <div class="composer-inner">
+        <form class="send" id="send">
+          <label class="sr-only" for="q">سؤالك</label>
+          <textarea id="q" rows="1" maxlength="1000" placeholder="اكتب سؤالك…"></textarea>
+          <div class="ctx-wrap" id="ctx-wrap">
+            <button class="ctx" id="ctx-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="ctx-list">
+              <span class="sr-only">ابحث في: </span><b>كل الأنظمة</b>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <span class="ctx-chip" id="ctx-chip" hidden><span id="ctx-name"></span>
+              <button type="button" id="ctx-clear" aria-label="البحث في كل الأنظمة">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </span>
+          </div>
+          <button class="send-btn" type="submit" id="send-btn" aria-label="إرسال">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <ul class="ctx-list" id="ctx-list" role="listbox" aria-label="ابحث في نظام" hidden></ul>
+        </form>
+        <div class="under">
+          <span class="count" id="count"></span>
+          <div class="disclaim" id="disclaim">يجيب فطين من الأنظمة المتوفرة لديه، والقرار الرسمي لجهتك المختصة.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-scrim" id="sheet-scrim" hidden></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <span class="handle" aria-hidden="true"></span>
+      <div class="sheet-head">
+        <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/></svg></span>
+        <div class="sheet-t">
+          <h2 id="sheet-title"></h2>
+          <span id="sheet-sys"></span>
+          <span class="sub" id="sheet-sub"></span>
+        </div>
+        <button class="sheet-x" id="sheet-close" type="button" aria-label="العودة إلى المحادثة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="tags" id="sheet-tags"></div>
+        <div class="sheet-text" id="sheet-text"></div>
+        <p class="legend" id="sheet-legend" hidden><i aria-hidden="true"></i>المظلل: ما بُنيت عليه الإجابة</p>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn" id="sheet-copy" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span id="sheet-copy-label">نسخ النص مع رقمها</span>
+        </button>
+        <button class="btn ghost" id="sheet-back" type="button">العودة إلى المحادثة</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="sr-only" id="sr-live" aria-live="polite" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

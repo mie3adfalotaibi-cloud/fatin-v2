@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فطين · لوحة التحكم</title>
+<link rel="icon" href="/static/brand/fatin-96.png">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+<div class="dash" id="dash" hidden>
+  <header class="bar">
+    <a class="brand" href="#overview">
+      <span class="emblem" aria-hidden="true"></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="brand-text"><h1>لوحة تحكم فطين</h1><small>المديرية العامة للسجون · للإدارة والمختصين</small></span>
+    </a>
+    <div class="bar-actions">
+      <span class="who" id="who"></span>
+      <a class="btn ghost" href="/">المحادثة</a>
+      <button class="btn ghost" id="btn-logout" type="button">خروج</button>
+    </div>
+  </header>
+
+  <div class="dash-main">
+    <nav class="dnav" id="nav" aria-label="أقسام اللوحة">
+      <h2>التشغيل</h2>
+      <a href="#overview">نظرة عامة</a>
+      <a href="#conversations">المحادثات</a>
+      <a href="#asked">ما يسأل عنه الموظفون</a>
+      <a href="#health">حالة الخدمة</a>
+      <h2>التحسين</h2>
+      <a href="#reviews">مراجعة التقييمات <span class="badge" id="b-reviews" hidden></span></a>
+      <a href="#gaps">أسئلة بلا إجابة <span class="badge" id="b-gaps" hidden></span></a>
+      <a href="#coverage">تغطية المحتوى</a>
+      <a href="#kb">قاعدة المعرفة</a>
+      <a href="#systems">الأنظمة والاقتراحات</a>
+      <a href="#forms">النماذج</a>
+      <a href="#console">منصة الاختبار</a>
+      <a href="#eval">التقييم الآلي</a>
+      <h2 data-admin>الإدارة</h2>
+      <a href="#settings">الإعدادات والضبط</a>
+      <a href="#users" data-admin>المستخدمون</a>
+      <a href="#audit" data-admin>سجل العمليات</a>
+      <a href="#training" data-admin>بيانات التدريب</a>
+    </nav>
+    <main class="dview" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<main class="login" id="denied" hidden>
+  <form class="denied" id="staff-login" autocomplete="on">
+    <span class="emblem big" aria-hidden="true"></span>
+    <h1>لوحة تحكم فطين</h1>
+    <p id="denied-msg">للإدارة فقط. سجّل الدخول بحساب له صلاحية التحرير أو الإشراف.</p>
+    <label>اسم المستخدم<input id="staff-user" name="username" autocomplete="username" required></label>
+    <label>كلمة المرور<input id="staff-pass" name="password" type="password" autocomplete="current-password" required></label>
+    <div class="err" id="staff-err" role="alert"></div>
+    <button class="btn" type="submit">دخول</button>
+    <a class="back" href="/">العودة إلى المحادثة</a>
+  </form>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/static/admin.js"></script>
+</body>
+</html>
