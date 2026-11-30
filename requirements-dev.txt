@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.1.1
+bandit==1.9.4
+pip-audit
+coverage==7.17.0

@@ -1,0 +1,85 @@
+# Fatin on one internal server: nginx (TLS) → fatin (N workers) → PostgreSQL + model server.
+#   cp .env.example .env    # set passwords, auth, models
+#   docker compose up -d                       # Ollama (CPU or GPU)
+#   docker compose --profile vllm up -d        # vLLM on NVIDIA GPUs: set FATIN_PROVIDER=openai and
+#                                              # FATIN_MODEL_URL=http://vllm:8000 in .env
+# Nothing here pulls from the internet at run time; load images with `docker load` on air-gapped hosts.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fatin
+      POSTGRES_USER: fatin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fatin -d fatin"]
+      interval: 10s
+      retries: 6
+    networks: [internal]
+
+  ollama:
+    image: ollama/ollama:0.12.6
+    restart: unless-stopped
+    volumes: [ollama:/root/.ollama]
+    environment:
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-4}
+      OLLAMA_MAX_LOADED_MODELS: "2"
+      OLLAMA_KEEP_ALIVE: "24h"
+    # GPU: uncomment on hosts with the NVIDIA container toolkit
+    # deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
+    networks: [internal]
+
+  vllm:
+    profiles: [vllm]
+    image: vllm/vllm-openai:v0.11.0
+    restart: unless-stopped
+    # the served name must equal FATIN_CHAT_MODEL, the name Fatin asks for
+    command: ["--model", "/models/${VLLM_MODEL:-Qwen3-8B}", "--served-model-name", "${FATIN_CHAT_MODEL:-qwen3:8b}",
+              "--max-model-len", "8192", "--gpu-memory-utilization", "0.85",
+              "--enable-prefix-caching"]   # the same instructions open every request: computed once
+    volumes:
+      - "${MODELS_DIR:-./models}:/models:ro"
+    deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
+    networks: [internal]
+
+  fatin:
+    build: .
+    image: fatin:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      FATIN_DATABASE_URL: postgresql+psycopg://fatin:${POSTGRES_PASSWORD}@db:5432/fatin
+      FATIN_MODEL_URL: ${FATIN_MODEL_URL:-http://ollama:11434}
+      FATIN_HOST: 0.0.0.0
+      FATIN_SECURE_COOKIES: "1"
+      FATIN_TRUSTED_PROXIES: ${FATIN_TRUSTED_PROXIES:-172.28.0.10}
+    volumes: [fatindata:/data]
+    read_only: true                     # only /data and /tmp are writable
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal]
+
+  nginx:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    ports: ["443:443", "80:80"]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${TLS_DIR:-./deploy/tls}:/etc/nginx/tls:ro
+      # single sign-on: mount your fatin-sso.inc at /etc/nginx/fatin-sso.inc (see deploy/nginx.conf)
+    depends_on: [fatin]
+    networks:
+      internal: { ipv4_address: 172.28.0.10 }
+
+volumes: { pgdata: {}, ollama: {}, fatindata: {} }
+
+networks:
+  internal:
+    ipam: { config: [{ subnet: 172.28.0.0/24 }] }
